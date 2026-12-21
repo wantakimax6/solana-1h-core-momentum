@@ -171,12 +171,12 @@ await runBars({
       pendingTarget = momentumTarget(state);
       pendingAge = 0;
       nextRebalanceAt = tradable + REBALANCE_EVERY;
-      const sells = sellsToward(state, pendingTarget);
-      if (sells.length > 0) return sells.slice(0, state.hello.caps.max_orders_per_bar);
-      // Nothing to sell: buys can go out on the rebalance bar itself.
-      const buys = buysToward(state, pendingTarget);
-      if (buys.length === 0) pendingTarget = null;
-      return buys.slice(0, state.hello.caps.max_orders_per_bar);
+      // Sells first, plus any buys the cash already on hand can fund in
+      // the same reply; the rest of the deficit is bought on later bars
+      // once the sell proceeds land.
+      const orders = [...sellsToward(state, pendingTarget), ...buysToward(state, pendingTarget)];
+      if (orders.length === 0) pendingTarget = null;
+      return orders.slice(0, state.hello.caps.max_orders_per_bar);
     }
 
     if (pendingTarget !== null) {
