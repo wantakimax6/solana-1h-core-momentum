@@ -61,7 +61,25 @@ node cli/makefun.mjs grade-local --kit . --bot <this-repository> --driver proces
 
 ## Measured dev results
 
-GRADE_RESULTS_PLACEHOLDER
+Measured with the competition kit's `grade-local` (process driver) on the
+published dev window (136 hourly bars, 10,000 USDC paper capital). The
+harness runs the bot twice and the two action logs matched byte for byte
+(`l1.reproduced: true`).
+
+| Metric | This bot | Buy-and-hold baseline |
+| --- | ---: | ---: |
+| Net PnL | **+72.05 USDC** (+72,046,715 micro-USDC) | −869.34 USDC (−869,338,396 micro-USDC) |
+| Return | +0.7205% | −8.6934% |
+| Max drawdown | 2.8373% | 10.9183% |
+| Trades | 38 | 7 |
+| Distinct symbols | 7 | 7 |
+| Fees paid | 72.93 USDC | 19.14 USDC |
+| Net PnL at 2× fees | +0.003 USDC | — |
+
+Guardrails on the dev window: trades ≥ 8 ✓, max drawdown ≤ 25% ✓
+(`compliant: true`). Dev performance is not a promise about the unseen
+72-hour final window; it only shows the bot beats the baseline it must
+beat, with controlled drawdown, on the one window that can be measured.
 
 ## License
 
